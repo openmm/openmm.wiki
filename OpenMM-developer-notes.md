@@ -1,1 +1,1 @@
-* OpenMM build platforms and environments
+* [OpenMM build platforms and environments](https://github.com/SimTk/openmm/wiki/OpenMM-build-platforms-and-environments)
