@@ -1,1 +1,1 @@
-* OpenMM developer notes
+* [OpenMM developer notes](https://github.com/SimTk/openmm/wiki/OpenMM-developer-notes)
