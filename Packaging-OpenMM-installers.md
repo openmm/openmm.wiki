@@ -1,5 +1,5 @@
 # All Platforms
-* First, build the docs:
+* First, build the libraries and docs:
 ```
 make
 make DoxygenApiDocs
@@ -10,7 +10,7 @@ make install
 
 ## Mac and Linux
 * Add the `install.sh` script.
-* Create a Python source distribution by typing `make PythonSdist`. That will create an archive in `python/dist`. * Unzip it and put the contents in a folder called `python`. This is also platform independent, so you only need to do it once.
+* Create a Python source distribution by typing `make PythonSdist`. That will create an archive in `python/dist`. Unzip it and put the contents in a folder called `python`. This is also platform independent, so you only need to do it once.
 
 ## Windows
 * Build the `PythonBdist` target to create a binary distribution. Rename it to `Python 3.3 API Installer.exe` and add it to the installer.
