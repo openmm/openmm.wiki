@@ -1,9 +1,19 @@
+# Guidelines
+Here are some general guidelines on what the system tests should cover:
+* A wide range of system sizes (roughly 100 to 100,000 atoms).
+* Proteins, DNA, RNA.
+* Implicit and explicit solvent.
+* A variety of force field types (point charges, Drude particles, AMOEBA).
+* Various types of constraints and virtual sites.
+* Various integrators and NVE, NVT, NPT ensembles.
+* Both standard and custom forces.
+
 # Original OpenMM system tests
 Here are the main types of tests we currently do:
-1. Comparisons between platforms. We compute the forces and energies of lots of different systems, and make sure all platforms produce consistent results.
-2. Force/energy consistency. We use a finite difference approximation to compute the force based on the energy, then make sure that matches the standard force computation.
-3. Energy conservation. We run constant energy simulations and monitor the energy drift.
-4. Temperature accuracy. We run constant temperature simulations and make sure the average kinetic energy matches the expected value.
+1. **Comparisons between platforms.** We compute the forces and energies of lots of different systems, and make sure all platforms produce consistent results.
+2. **Force/energy consistency.** We use a finite difference approximation to compute the force based on the energy, then make sure that matches the standard force computation.
+3. **Energy conservation.** We run constant energy simulations and monitor the energy drift.
+4. **Average temperature accuracy.** We run constant temperature simulations and make sure the average kinetic energy matches the expected value.
 
 Comparison to other programs. We compute forces with Gromacs and Tinker and compare them to the ones from OpenMM.
 
@@ -43,4 +53,3 @@ This includes:
 * `CustomGBForceSystem`: A system of particles with a CustomGBForce.
 * `AMOEBAIonBox`: A single Ca2 ion in a water box.
 * Lots of alchemically-modified systems
-
