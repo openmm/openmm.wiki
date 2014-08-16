@@ -1,1 +1,0 @@
-This page contains information on the procedure for testing OpenMM release candidates.
