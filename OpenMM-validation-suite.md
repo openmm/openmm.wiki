@@ -1,1 +1,46 @@
-Updated
+# Original OpenMM system tests
+Here are the main types of tests we currently do:
+1. Comparisons between platforms. We compute the forces and energies of lots of different systems, and make sure all platforms produce consistent results.
+2. Force/energy consistency. We use a finite difference approximation to compute the force based on the energy, then make sure that matches the standard force computation.
+3. Energy conservation. We run constant energy simulations and monitor the energy drift.
+4. Temperature accuracy. We run constant temperature simulations and make sure the average kinetic energy matches the expected value.
+
+Comparison to other programs. We compute forces with Gromacs and Tinker and compare them to the ones from OpenMM.
+
+During 3 and 4, we also monitor constrained distances to make sure they remain satisfied.
+
+# Test systems from the RCSB
+
+The following systems from the RCSB are tested:
+* 
+
+# Model test system
+
+We have implemented a battery of test systems that span a variety of complexities:
+https://github.com/choderalab/repex/blob/master/repex/testsystems.py
+
+This includes:
+* `HarmonicOscillator`: A 3D harmonic oscillator.
+* `PowerOscillator`: A single particle confined to an x^d well.
+* `Diatom`: A free diatomic molecule in a harmonic well, with or without bond constraint.
+* `DiatomicFluid`: A periodic box of diatomic particles, with or without bond constraint.
+* `DipolarFluid`: A diatomic fluid with charges to create dipolar particles.
+* `ConstraintCoupledHarmonicOscillator`: A pair of particles in 3D harmonic oscillator wells, coupled by a constraint
+* `HarmonicOscillatorArray`: A 1D array of noninteracting particles in 3D harmonic oscillator wells.
+* `SodiumChlorideCrystal`: FCC crystal of sodium chloride
+* `LennardJonesCluster`: A non-periodic rectilinear grid of Lennard-Jones particles in a harmonic restraining potential.
+* `LennardJonesFluid`: periodic rectilinear grid of Lennard-Jones particles.
+* `CustomLennardJonesFluidMixture`: A periodic rectilinear grid of Lennard-Jones particled, but implemented via CustomBondForce and NonbondedForce.
+* `WCAFluid`: Weeks-Chandler-Andersen system
+* `IdealGas`: An 'ideal gas' of noninteracting particles in a periodic box.
+* `WaterBox`: A water box test system (multiple water models possible, with variants including discharged versions, flexible and constrained waters, etc.)
+* `AlanineDipeptideVacuum`: Alanine dipeptide in vacuum.
+* `AlanineDipeptideImplicit`: Alanine dipeptide in implicit solvent
+* `AlanineDipeptideExplicit`: Alanine dipeptide in explicit solvent.
+* `LysozymeImplicit`: T4 lysozyme L99A with p-xylene ligand in OBC GBSA
+* `MethanolBox`: A periodic box of methanol
+* `MolecularIdealGas`: Molecular ideal gas (methanol box).
+* `CustomGBForceSystem`: A system of particles with a CustomGBForce.
+* `AMOEBAIonBox`: A single Ca2 ion in a water box.
+* Lots of alchemically-modified systems
+
