@@ -1,5 +1,6 @@
-# Guidelines
-Here are some general guidelines on what the system tests should cover:
+# General guidelines for validation suite
+
+Here are some general guidelines on what the integration tests (beyond existing unit tests) should cover:
 * A wide range of system sizes (roughly 100 to 100,000 atoms).
 * Proteins, DNA, RNA.
 * Implicit and explicit solvent.
@@ -41,22 +42,21 @@ This includes:
 
 # Original OpenMM system tests
 
-These tests will be performed on a variety of entities from the RCSB (initially specified by `pdbid` and prepared using `pdbfixer`).
+These tests will be performed on a variety of entities from the RCSB (initially specified by `pdbid` and prepared using `pdbfixer`).  These systems are tested in explicit and implicit solvent.
 
 The tests consist of:
-1. **Comparisons between platforms.** We compute the forces and energies of lots of different systems, and make sure all platforms produce consistent results.
-2. **Force/energy consistency.** We use a finite difference approximation to compute the force based on the energy, then make sure that matches the standard force computation.
-3. **Energy conservation.** We run constant energy simulations and monitor the energy drift.
-4. **Average temperature accuracy.** We run constant temperature simulations and make sure the average kinetic energy matches the expected value.
+* **Comparisons between platforms.** We compute the forces and energies of lots of different systems, and make sure all platforms produce consistent results.
+* **Force/energy consistency.** We use a finite difference approximation to compute the force based on the energy, then make sure that matches the standard force computation.
+* **Energy conservation.** We run constant energy simulations and monitor the energy drift.
+* **Average temperature accuracy.** We run constant temperature simulations and make sure the average kinetic energy matches the expected value.
 
-During 3 and 4, we also monitor constrained distances to make sure they remain satisfied.
+During tests 3 and 4, we also monitor constrained distances to make sure they remain satisfied.
 
 # Comparison to other programs. 
 
-## Amber
+The OpenMM `app` layer has a variety of readers so that systems from other programs can be specified.  Energies and forces are compared to these other programs:
+* Amber
+* Gromacs
+* CHARMM
+* Tinker (to be written)
 
-## gromacs
-
-## Tinker
-
-We compute forces with Gromacs and Tinker and compare them to the ones from OpenMM.
