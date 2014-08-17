@@ -7,6 +7,7 @@ Here are some general guidelines on what the system tests should cover:
 * Various types of constraints and virtual sites.
 * Various integrators and NVE, NVT, NPT ensembles.
 * Both standard and custom forces.
+* All platforms and precision models
 
 # Original OpenMM system tests
 Here are the main types of tests we currently do:
