@@ -9,23 +9,7 @@ Here are some general guidelines on what the system tests should cover:
 * Both standard and custom forces.
 * All platforms and precision models
 
-# Original OpenMM system tests
-Here are the main types of tests we currently do:
-1. **Comparisons between platforms.** We compute the forces and energies of lots of different systems, and make sure all platforms produce consistent results.
-2. **Force/energy consistency.** We use a finite difference approximation to compute the force based on the energy, then make sure that matches the standard force computation.
-3. **Energy conservation.** We run constant energy simulations and monitor the energy drift.
-4. **Average temperature accuracy.** We run constant temperature simulations and make sure the average kinetic energy matches the expected value.
-
-Comparison to other programs. We compute forces with Gromacs and Tinker and compare them to the ones from OpenMM.
-
-During 3 and 4, we also monitor constrained distances to make sure they remain satisfied.
-
-# Test systems from the RCSB
-
-The following systems from the RCSB are tested:
-* 
-
-# Model test system
+# Model test systems
 
 We have implemented a battery of test systems that span a variety of complexities:
 https://github.com/choderalab/repex/blob/master/repex/testsystems.py
@@ -54,3 +38,25 @@ This includes:
 * `CustomGBForceSystem`: A system of particles with a CustomGBForce.
 * `AMOEBAIonBox`: A single Ca2 ion in a water box.
 * Lots of alchemically-modified systems
+
+# Original OpenMM system tests
+
+These tests will be performed on a variety of entities from the RCSB (initially specified by `pdbid` and prepared using `pdbfixer`).
+
+The tests consist of:
+1. **Comparisons between platforms.** We compute the forces and energies of lots of different systems, and make sure all platforms produce consistent results.
+2. **Force/energy consistency.** We use a finite difference approximation to compute the force based on the energy, then make sure that matches the standard force computation.
+3. **Energy conservation.** We run constant energy simulations and monitor the energy drift.
+4. **Average temperature accuracy.** We run constant temperature simulations and make sure the average kinetic energy matches the expected value.
+
+During 3 and 4, we also monitor constrained distances to make sure they remain satisfied.
+
+# Comparison to other programs. 
+
+## Amber
+
+## gromacs
+
+## Tinker
+
+We compute forces with Gromacs and Tinker and compare them to the ones from OpenMM.
