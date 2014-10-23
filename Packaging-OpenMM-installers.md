@@ -18,6 +18,17 @@ make install
 ## Source Distribution
 * Copy over the following files and folders from the repository: 
 ```
-cmake_modules, CMakeLists.txt, docs-source, examples, libraries, olla, openmmapi, platforms, plugins, serialization, tests, wrappers
+cmake_modules
+CMakeLists.txt
+docs-source
+examples
+libraries
+olla
+openmmapi
+platforms
+plugins
+serialization
+tests
+wrappers
 ```
 * Also add the `docs` folder from one of the other distributions, since that contains the actual built documentation.
