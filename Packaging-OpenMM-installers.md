@@ -6,7 +6,15 @@ make DoxygenApiDocs
 make sphinxpdf
 make install
 ```
-* Copy over the following folders from the install directory: docs, examples, include, lib, licenses. Note that only lib is platform specific. All the others are identical for all platforms.
+* Copy over the following folders from the install directory: 
+```
+docs
+examples
+include
+lib
+licenses
+```
+Note that only `lib` is platform specific. All the others are identical for all platforms.
 
 ## Mac and Linux
 * Add the `install.sh` script.
