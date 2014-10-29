@@ -1,5 +1,5 @@
 ### Linux
-* 32-bit and 64-bit CentOS 6.5
+* 64-bit CentOS 6.5
 * clang 3.4
 * for zip installers include Python source distribution (make PythonSdist)
 * for conda installers include Python 2.7 and 3.3 versions (what about 3.4?)
