@@ -3,3 +3,4 @@
 * [OpenMM validation suite](https://github.com/SimTk/openmm/wiki/OpenMM-validation-suite)
 * [Documentation conventions for OpenMM manuals](https://github.com/SimTk/openmm/wiki/Documentation-conventions)
 * [Index of automated Jenkins builds](https://github.com/pandegroup/openmm/wiki/Automated-Jenkins-build-projects)
+* [Cutting an OpenMM release](https://github.com/pandegroup/openmm/wiki/Cutting-an-OpenMM-release)
