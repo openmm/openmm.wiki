@@ -6,7 +6,7 @@ Here are the steps in this process:
 
 2. We build installers (both zip and conda) from that revision.
 
-3. We do a minimal test of the installers: verify they can successfully install OpenMM and that the `testInstallation` script works.  Testing must be done on a *different* computer from the one the installer was built on, since some types of errors only show up then,
+3. We do a minimal test of the installers: verify they can successfully install OpenMM and that the `testInstallation` script works.  Also check that `Platform.getOpenMMVersion()` returns the right version number, and that `simtk.openmm.version.git_revision` corresponds to the correct revision.  Testing must be done on a *different* computer from the one the installer was built on, since some types of errors only show up then,
 
 4. Once the installers are built and tested, we post them somewhere that users can access them and send out instructions for people who want to test them.  Typically that involves a post to the discussion forum and an email to the beta testers mailing list.
 
