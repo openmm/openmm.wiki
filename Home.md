@@ -11,6 +11,7 @@ This is a list of common question, problems, issues and answers that have come u
 - See the [documentation on installing](http://docs.openmm.org/6.3.0/userguide/application.html#installing-openmm).
 - TODO: Documentation on Conda?
 - And [the documentaton on compiling from source](http://docs.openmm.org/6.3.0/userguide/library.html#compiling-openmm-from-source-code).
+  * tutorial: [compile OpenMM 7.0.1 on Windows](https://github.com/pandegroup/openmm/wiki/Compile-OpenMM-7.0.1-on-Windows-8.1)
 
 #### How can I extend OpenMM to...
 - [Writing a new plugin (advanced)](https://github.com/peastman/openmmexampleplugin)
