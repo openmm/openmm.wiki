@@ -116,11 +116,27 @@
 
 8. Right click **INSTALL** in the **Solution Explorer**
    panel and choose **Build**.
-   I got 
-   ```Build: 4 succeeded, 0 failed, 190 up-to-date, 0 skipped```
+   
+   ```
+   Build: 4 succeeded, 0 failed, 190 up-to-date, 0 skipped
+   ```
 
 9. Right click **PythonInstall** in the **Solution
    Explorer** panel and choose **Build**.
+   Note: It is better to set some global variables
+   before clicking doing PythongInstall.
+   I have to set the following global variables:
+   ```
+   OPENMM_INCLUDE_PATH: D:\install\openmm\cuda\x64\include
+   OPENMM_LIB_PATH: D:\install\openmm\cuda\x64\lib
+   OPENMM_PLUGINI_DIR: D:\install\openmm\cuda\x64\lib\plugins
+   ```
+   I also appended the following paths to the **Path** environment variable:
+   ```
+   D:\install\openmm\cpu\x64\lib
+   D:\install\openmm\cuda\x64\lib\plugins
+   D:\install\fftw\3.3.5\x64
+   ```
    ```
    Build: 2 succeeded, 0 failed, 2 up-to-date, 0 skipped
    ```
