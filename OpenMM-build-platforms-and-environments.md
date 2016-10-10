@@ -1,6 +1,6 @@
 ### Linux
 * 64-bit CentOS 6.5
-* clang 3.4
+* clang 3.9
 * for zip installers include Python source distribution (make PythonSdist)
 * for conda installers include Python 2.7, 3.4, and 3.5 versions
 * CUDA 8.0
