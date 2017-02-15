@@ -6,6 +6,7 @@
 * CUDA 8.0
 * OpenCL should be linked against AMD APP SDK 2.9.1, *not* NVIDIA OpenCL
 * SWIG 3.0.8
+* CMake 3.1
 
 ### Mac
 * OS X 10.9
@@ -14,6 +15,7 @@
 * for conda installers include Python 2.7, 3.4, and 3.5 versions
 * CUDA 8.0
 * SWIG 3.0.8
+* CMake 3.1
 
 ### Win
 * 64-bit binaries compiled with VS2010 (for Python 3.4) and VS2015 (for Python 3.5)
@@ -22,3 +24,4 @@
 * CUDA 8.0
 * OpenCL should be linked against AMD APP SDK 2.9.1, *not* NVIDIA OpenCL
 * SWIG 3.0.8
+* CMake 3.1
