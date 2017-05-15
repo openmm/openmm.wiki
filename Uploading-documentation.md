@@ -1,4 +1,4 @@
-Docs are stored in the docs.openmm.org S3 bucket (hosted at the same address). They are linked from the openmm.org website (bucketed at the same name). Docs are automatically built and uploaded to `/development/`. In preparation for a release, copy the `/development/` folder to the release's folder, e.g. `/7.0.0/`.
+Docs are stored in the docs.openmm.org S3 bucket (hosted at the same address). They are linked from the openmm.org website (bucketed at the same name). Docs are automatically built and uploaded to `/development/`. In preparation for a release, copy the `/development/` folder to the release's folder, e.g. `/7.0.0/`, as well as the `/latest/` folder.
 
 ## AWS Client
 
