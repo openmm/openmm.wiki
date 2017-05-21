@@ -7,6 +7,7 @@
 * OpenCL should be linked against AMD APP SDK 2.9.1, *not* NVIDIA OpenCL
 * SWIG 3.0.8
 * CMake 3.1
+* Sphinx 1.5.6 (1.6.x breaks things)
 
 ### Mac
 * OS X 10.9
@@ -16,6 +17,7 @@
 * CUDA 8.0
 * SWIG 3.0.8
 * CMake 3.1
+* Sphinx 1.5.6 (1.6.x breaks things)
 
 ### Win
 * 64-bit binaries compiled with VS2010 (for Python 3.4) and VS2015 (for Python 3.5)
@@ -25,3 +27,4 @@
 * OpenCL should be linked against AMD APP SDK 2.9.1, *not* NVIDIA OpenCL
 * SWIG 3.0.8
 * CMake 3.1
+* Sphinx 1.5.6 (1.6.x breaks things)
