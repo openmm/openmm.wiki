@@ -9,17 +9,21 @@ Building installers for Windows is less automated than other platforms.  Builds 
 4. Open a command window and checkout the conda recipes by typing
 
     ```
-    "c:\Program Files\Git\bin\git.exe" clone https://github.com/omnia-md/conda-recipes.git
+    "c:\Program Files\Git\bin\git.exe" clone https://github.com/omnia-md/conda-recipes-cuda.git
     ```
 
-5. Open `conda-recipes\openmm\meta.yaml` in Notepad.  Find the line that specifies `skip: True` and change it to `False`.
+5. Open `conda-recipes-cuda\openmm\meta.yaml` in Notepad.  Find the line that specifies `skip: True` and change it to `False`.
 
-6. Open `conda-recipes\openmm\bld.bat` in Notepad.  Find the line where CMake is invoked and add `-DCUDA_TOOLKIT_ROOT_DIR="C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v9.0"` to it (specifying whatever CUDA version is being built against).
+6. Set the name of the CUDA version you are building for by typing (for example)
+
+    ```
+    set CUDA_SHORT_VERSION=92
+    ```
 
 7. Build the recipe by typing
 
     ```
-    C:\Miniconda3\Scripts\conda.exe build -c omnia --python 3.6 conda-recipes/openmm
+    C:\Miniconda3\Scripts\conda.exe build -c omnia --python 3.6 conda-recipes-cuda/openmm
     ```
 
    specifying whatever Python version to build against.  If you are building packages for multiple Python versions, repeat this for each one.
