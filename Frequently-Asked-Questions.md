@@ -53,3 +53,37 @@ Since so many things can cause these errors, they can be difficult to debug.  Th
 If the error is reproducible rather than intermittent, you can usually track down exactly what is happening.  Start by looking for any particles with very large forces on them.  Then identify where those forces are coming from.  Are they a result of bonded or nonbonded interactions?  Can you identify the specific interactions?  For example, perhaps two particles are too close together?
 
 Another approach to debugging these errors is to systematically remove things that can cause them.  Try removing forces one at a time.  Try removing all constraints.  Try disabling periodic boundary conditions.  With a bit of persistence and patience, you can usually identify the cause.
+
+## Why am I getting an error that says, "No template found for residue"?
+
+This error can occur when you call `createSystem()` on a ForceField.  To understand what it means, you need to know a little about how force fields work in OpenMM.
+
+The first step in using a force field to build a System is to identify the type of every atom.  Atom types can be very specific.  For example, not all carbon atoms are the same.  A force field will probably use different parameters for an alpha carbon than for one in an aromatic side chain.  Atom types are determined by matching residues to templates.  A force field includes template definitions for all the types of residues it knows about.  When you call `createSystem()` it loops over every residue in the Topology you passed in, tries to match each one to a template, then assigns the atom types specified in that template.
+
+Residues are matched to templates based on two pieces of information: the element of each atom, and the set of bonds connecting them (including bonds that connect an atom in the residue to one in a different residue).  It does not care about other information, such as the name of the residue.  (However, as discussed below, incorrect residue names can still cause problems.)  Only the elements and bonds matter.
+
+There are many problems that can prevent it from finding a matching template for a residue.  Here are some of the more common ones.
+
+- You omitted a force field XML file.  This is one of the simplest possibilities.  When you created your ForceField object and told it which files to load, you may have simply left one out.  For example, the Amber14 and CHARMM36 definitions put water into a separate file from the rest of the force field, so that you can easily select between different water models.  If you did not specify that file, the force field will not have a matching template for water molecules in your Topology.
+
+- You have a nonstandard residue.  Standard force fields like Amber and CHARMM cover a variety of standard molecules, like proteins and nucleic acids.  But if your Topology also includes a ligand or other small molecule, the force field will probably not have parameters (and hence no template) for it.
+
+- The Topology is missing atoms.  For example, crystal structures usually do not include hydrogens, and often also have missing heavy atoms in flexible regions.  Without those atoms, the Topology will not match the force field's templates.  [OpenMM-Setup](https://github.com/pandegroup/openmm-setup) can automatically fix many problems of this sort.
+
+- The water model is inconsistent with the Topology.  Four and five site water models expect each water molecule to include "extra particles" for the virtual sites.  If they are not there (or conversely, if they *are* there but you try to use a three site water model), the template will not match.  `Modeller.addExtraParticles()` can be used to fix this problem.
+
+- A chain is terminated incorrectly.  Proteins, and nucleic acids to an even greater extent, can be terminated in different ways.  The residues at the ends of the chain are different from those in the middle and require different templates.  Often a force field will only support one or two ways of terminating each chain.  If your Topology has them terminated in a different way, they will not match.
+
+- You have a nonstandard PDB file.  PDB is a standardized format, precisely defined by a [specification](http://www.wwpdb.org/documentation/file-format-content/format33/v3.3.html).  Unfortunately, many PDB files do not follow that specification, which causes all sorts of problems.
+
+That last point requires discussion, because there are so many ways a PDB file could be nonstandard.  Remember that templates are matched based on two things: the elements of the atoms and the bonds between them.  Anything that causes one of those to be reconstructed incorrectly will cause errors in matching templates.
+
+Each ATOM record in a PDB file has a field for specifying the element.  Unfortunately, some files leave that field blank.  In that case, the PDBFile class tries to guess the element based on the atom's name.  Usually it can guess correctly, but not always.
+
+Bonds are more complicated.  The PDB specification distinguishes between standard residues and heterogens.  Standard residues (amino acids, nucleotides, and water) do not have their bonds specified in the file.  The reader is supposed to add them automatically.  All other molecules are supposed to have their bonds explicitly given with CONECT records.  If those records are missing, the PDB reader will not know which atoms are supposed to be bonded, and so the ForceField will be unable to match templates to them.
+
+Standard residues present their own problems.  They are recognized by name.  The PDB [Chemical Components Dictionary](http://www.wwpdb.org/data/ccd) specifies standardized names for all residues and atoms.  That is how the PDB reader knows, for example, that a residue called `ALA` should have a bond between the atom named `CA` and the atom named `CB`.  Unfortunately, some files use nonstandard names for residues and atoms.  In that case, PDBFile does not know where to add bonds.
+
+This is why atom and residue names can matter.  The ForceField does not use names when matching templates.  But if a file has nonstandard names, the PDB reader will be unable to add the correct bonds, and that will prevent the ForceField from matching templates.
+
+PDBFile does try to accommodate nonstandard names.  It has a large table of commonly encountered nonstandard names that it will recognize.  For example, the standard name for a water molecule is `HOH`, but it will also accept several other names like `WAT`, `SOL`, and `TP3`.  Likewise, the standard name for the oxygen in a water molecule is `O`, but it also accepts the names `OW` and `OH2`.  These are names that various programs have in the past incorrectly used in PDB files that they wrote, so OpenMM knows to look for them.  But if your file uses some other nonstandard name that it does not know about, then bonds will not be added correctly, and so the ForceField will not be able to match templates.
