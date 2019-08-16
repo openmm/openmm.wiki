@@ -1,5 +1,13 @@
 # Frequently Asked Questions
 
+[How do periodic boundary conditions work?](#periodic)
+
+[Why am I getting an error that says, "Particle position is NaN" or "Energy is NaN"?](#nan)
+
+[Why am I getting an error that says, "No template found for residue"?](#template)
+
+<a name="periodic"/>
+
 ## How do periodic boundary conditions work?
 
 Periodic boundary conditions are a very common source of questions.  Often they take the form of questions like, "Why are water molecules diffusing outside the periodic box?" or, "Why does my protein stick out past the edge of the water box?"  Other times they relate to how specific forces apply (or don't apply) periodic boundary conditions.  This is a much more complicated subject than it first appears, so let's start at the beginning.
@@ -32,6 +40,8 @@ Visualization is further complicated by the following important point:
 
 For example, if the box width is 10, does that mean the particle positions should all be between 0 and 10?  Or between -5 and 5?  Both of those conventions are common in different programs.  If you load an initial structure that has the protein centered at the origin, then write a trajectory that puts all the molecules between 0 and 10, it will appear that most of the protein is outside the water, and there is a large hole in the water box on the opposite side.  Because this is such a common problem, many analysis programs have features specifically to deal with it, such as the [image_molecules()](http://mdtraj.org/development/api/generated/mdtraj.Trajectory.html#mdtraj.Trajectory.image_molecules) function in MDTraj or the `autoimage` command in Cpptraj.  These tools try to intelligently put all particles into a single box with the solutes in the center and water around them.
 
+<a name="nan"/>
+
 ## Why am I getting an error that says, "Particle position is NaN" or "Energy is NaN"?
 
 NaN stands for "not a number".  It is how computers represent results of computations that don't have well defined real values, like dividing by zero or taking the square root of a negative number.  When you get this error, it generally means your simulation has blown up.  That can happen for many reasons, but generally starts from a force or velocity being too large.  That causes a particle to jump abruptly, which leads to even larger forces in the next time step, and within a few steps the position of every particle has turned into NaN.
@@ -53,6 +63,8 @@ Since so many things can cause these errors, they can be difficult to debug.  Th
 If the error is reproducible rather than intermittent, you can usually track down exactly what is happening.  Start by looking for any particles with very large forces on them.  Then identify where those forces are coming from.  Are they a result of bonded or nonbonded interactions?  Can you identify the specific interactions?  For example, perhaps two particles are too close together?
 
 Another approach to debugging these errors is to systematically remove things that can cause them.  Try removing forces one at a time.  Try removing all constraints.  Try disabling periodic boundary conditions.  With a bit of persistence and patience, you can usually identify the cause.
+
+<a name="template"/>
 
 ## Why am I getting an error that says, "No template found for residue"?
 
