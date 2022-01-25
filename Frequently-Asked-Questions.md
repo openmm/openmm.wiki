@@ -6,6 +6,8 @@
 
 [Why am I getting an error that says, "No template found for residue"?](#template)
 
+[Why does it ignore changes I make to a System or Force?](#system)
+
 <a name="periodic"/>
 
 ## How do periodic boundary conditions work?
@@ -99,3 +101,21 @@ Standard residues present their own problems.  They are recognized by name.  The
 This is why atom and residue names can matter.  The ForceField does not use names when matching templates.  But if a file has nonstandard names, the PDB reader will be unable to add the correct bonds, and that will prevent the ForceField from matching templates.
 
 PDBFile does try to accommodate nonstandard names.  It has a large table of commonly encountered nonstandard names that it will recognize.  For example, the standard name for a water molecule is `HOH`, but it will also accept several other names like `WAT`, `SOL`, and `TP3`.  Likewise, the standard name for the oxygen in a water molecule is `O`, but it also accepts the names `OW` and `OH2`.  These are names that various programs have in the past incorrectly used in PDB files that they wrote, so OpenMM knows to look for them.  But if your file uses some other nonstandard name that it does not know about, then bonds will not be added correctly, and so the ForceField will not be able to match templates.
+
+<a name="system"/>
+
+## Why does it ignore changes I make to a System or Force?
+
+Once you create a Context, the System it was created for is treated as immutable.  Any further changes to the System are ignored.  That includes other objects contained within the System, such as Forces or VirtualSites.
+
+Creating a Context is expensive.  There is a lot of up-front work that needs to be done at the start of a simulation: compiling GPU kernels, fitting splines to tabulated functions, building and inverting a constraint matrix, etc.  In the process, information from the System gets copied into many different places, often in a highly processed form.  Any change to the System or Forces could potentially invalidate many internal data structures.  Both for efficiency and to avoid confusion, OpenMM therefore follows the rule that existing Contexts ignore all changes made to the System.  When you create a Context, it copies everything it needs from the System and then does not look at it again.
+
+This rule can be limiting in some situations.  There are times when you really need something to change over the course of a simulation.  To deal with these situations, multiple mechanisms are provided that offer different tradeoffs between speed and flexibility.
+
+The first mechanism is global parameters.  Their values are stored in the Context rather than the System, so you can change them at any time by calling `setParameter()`.  All custom forces allow you to define global parameters.  If you define the energy in a way that depends on a parameter, you can easily change it at any time just by setting a new value of the parameter.  NonbondedForce lets you do something similar with parameter offsets.  You can define a global parameter that modifies a set of particles all at once in a coordinated way.
+
+Second, most Forces provide an `updateParametersInContext()` method.  This provides a controlled way to updated limited aspects of a System.  For example, you might want to modify the charges of a set of particles.  You would do this by calling `setParticleParameters()` on the NonbondedForce.  Like any other change, this is ignored by existing Contexts.  However if you then call `updateParametersInContext()`, the changed parameter values will be copied over to the existing Context.  This is much slower than just changing a global parameter, but much faster than creating a completely new Context.  Be aware that not all aspects of a Force can be changed in this way.  See the API documentation for each `updateParametersInContext()` method for a description of what it does and does not update.
+
+The final option is to call `reinitialize()` on the Context.  This causes it to throw out all of its internal data structures and rebuild them from scratch.  This is effectively the same as creating an entirely new Context.  It is very slow, but it can change absolutely anything.
+
+Because all the internal data structures are discarded, state information is also lost: positions, velocities, parameter values, etc.  You can ask it to preserve that information by passing the argument `reinitialize(preserveState=True)`.  If you do this, it first creates a checkpoint in memory, then reinitializes the Context, and finally reloads the checkpoint.  For most changes this provides an easy to preserve state information, but if the System has changed in a way that makes the checkpoint no longer valid, it will fail and throw an exception.  For example, if the number of particles in the System has changed, then the checkpoint can no longer be loaded, it will throw an exception, and state information will be lost.
