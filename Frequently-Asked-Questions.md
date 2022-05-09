@@ -8,6 +8,8 @@
 
 [Why does it ignore changes I make to a System or Force?](#system)
 
+[Why am I getting an error that says, "The cutoff distance cannot be greater than half the periodic box size"?](#boxsize)
+
 <a name="periodic"/>
 
 ## How do periodic boundary conditions work?
@@ -119,3 +121,19 @@ Second, most Forces provide an `updateParametersInContext()` method.  This provi
 The final option is to call `reinitialize()` on the Context.  This causes it to throw out all of its internal data structures and rebuild them from scratch.  This is effectively the same as creating an entirely new Context.  It is very slow, but it can change absolutely anything.
 
 Because all the internal data structures are discarded, state information is also lost: positions, velocities, parameter values, etc.  You can ask it to preserve that information by passing the argument `reinitialize(preserveState=True)`.  If you do this, it first creates a checkpoint in memory, then reinitializes the Context, and finally reloads the checkpoint.  For most changes this provides an easy to preserve state information, but if the System has changed in a way that makes the checkpoint no longer valid, it will fail and throw an exception.  For example, if the number of particles in the System has changed, then the checkpoint can no longer be loaded, it will throw an exception, and state information will be lost.
+
+<a name="boxsize"/>
+
+## Why am I getting an error that says, "The cutoff distance cannot be greater than half the periodic box size"?
+
+When computing direct space nonbonded interactions with periodic boundary conditions, OpenMM uses the minimum image convention: of all possible periodic copies of an atom, it only considers the single copy nearest to the other atom it is interacting with.  This is mathematically correct as long as there is only one periodic copy within the cutoff distance.  But if two periodic copies of the first atom could simultaneously come within the cutoff distance of the second atom, then ignoring the second one would be an error.  To ensure that never happens, the cutoff distance can never be greater than half of any dimension of the periodic box.
+
+When you encounter this error, it generally means either that your periodic box is too small or that your cutoff is too large.  Here are some common reasons it may happen.
+
+- You may be trying to simulate a tiny system.  If you are simulating a crystal whose unit cell is only 0.5 nm across and you try to use a 1 nm cutoff, that clearly will not work.  A possible solution would be to extend your system to include multiple unit cells.  Or you might be simulating a tiny solute in a very small box of water.  In that case, enlarging the water box will fix the problem (as well as giving a more realistic representation of bulk water).  Also consider that if you use LJPME as your nonbonded method, then the cutoff distance has no physical meaning.  It can be viewed as a free parameter that trades off work between the direct space and reciprocal space calculations without changing the final result.  You therefore are free to make the cutoff distance smaller.
+
+- Make sure you have not made a mistake in units.  For example, you might have specified `nonbondedCutoff=10`, intending this to produce a cutoff of 10 Å.  But actually this means 10 nm (or 100 Å).
+
+- When using a barostat to simulate constant pressure, the box size can change with time.  Initially it may run correctly, but then throw an exception when the box size momentarily becomes too small.  Make sure you have specified the pressure correctly.
+
+- Note that the behavior of `Modeller.addSolvent()` changed between OpenMM 7.7 and 7.8.  When using the `padding` argument to solvate very small molecules, it may produce a smaller water box than in earlier versions.  In that case you may need to increase the padding distance, or alternatively use the `boxSize` argument to specify a fixed size water box.
