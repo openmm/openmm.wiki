@@ -136,4 +136,4 @@ When you encounter this error, it generally means either that your periodic box 
 
 - When using a barostat to simulate constant pressure, the box size can change with time.  Initially it may run correctly, but then throw an exception when the box size momentarily becomes too small.  Make sure you have specified the pressure correctly.
 
-- Note that the behavior of `Modeller.addSolvent()` changed between OpenMM 7.7 and 7.8.  When using the `padding` argument to solvate very small molecules, it may produce a smaller water box than in earlier versions.  In that case you may need to increase the padding distance, or alternatively use the `boxSize` argument to specify a fixed size water box.
+- Note that the behavior of `Modeller.addSolvent()` changed between OpenMM 7.7 and 8.0.  When using the `padding` argument to solvate very small molecules, it may produce a smaller water box than in earlier versions.  In that case you may need to increase the padding distance, or alternatively use the `boxSize` argument to specify a fixed size water box.
