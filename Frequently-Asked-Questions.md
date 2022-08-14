@@ -1,4 +1,4 @@
-# Frequently Asked Questions
+# Frequently Asked Questions (FAQ)
 
 [How do periodic boundary conditions work?](#periodic)
 
