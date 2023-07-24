@@ -10,6 +10,8 @@
 
 [Why am I getting an error that says, "The cutoff distance cannot be greater than half the periodic box size"?](#boxsize)
 
+[Why am I getting an error about "CUDA_ERROR_UNSUPPORTED_PTX_VERSION"?](#ptx)
+
 <a name="periodic"/>
 
 ## How do periodic boundary conditions work?
@@ -137,3 +139,33 @@ When you encounter this error, it generally means either that your periodic box 
 - When using a barostat to simulate constant pressure, the box size can change with time.  Initially it may run correctly, but then throw an exception when the box size momentarily becomes too small.  Make sure you have specified the pressure correctly.
 
 - Note that the behavior of `Modeller.addSolvent()` changed between OpenMM 7.7 and 8.0.  When using the `padding` argument to solvate very small molecules, it may produce a smaller water box than in earlier versions.  In that case you may need to increase the padding distance, or alternatively use the `boxSize` argument to specify a fixed size water box.
+
+<a name="ptx"/>
+
+## Why am I getting an error about "CUDA_ERROR_UNSUPPORTED_PTX_VERSION"?
+
+This indicates an incompatibility between your CUDA toolkit and driver.  The solution is either to upgrade to a newer driver, or downgrade to an older toolkit.
+
+When running a program that uses CUDA, there are a few pieces of software that all must be compatible with each other.
+
+- The CUDA driver.  This contains the low level support for interacting with the GPU and executing CUDA kernels.  It is system software.  Only one driver can be installed at a time, and updating it requires administrator access.
+
+- The CUDA toolkit.  This contains higher level libraries, as well as the compiler used to compile kernels to PTX, a low level description interpreted by the driver.  The toolkit does not require special privileges to install, and you can have multiple toolkits on your computer at once.  If you use conda to install OpenMM, it will automatically install a CUDA toolkit into your conda environment.
+
+- The program that uses CUDA, in this case OpenMM.  It is compiled against a particular version of the CUDA toolkit.
+
+The toolkit and the OpenMM package must be matched to each other.  When you compile a program against a particular CUDA toolkit, it will only work with a limited range of similar toolkit versions.  If the toolkit is too old or too new, it will not work.  For this reason, multiple OpenMM packages are provided that are compiled against a selection of recent CUDA toolkits.
+
+The driver is somewhat more forgiving: it provides backward compatibility over a large range of versions, but not forward compatibility.  A newer driver will generally work with an older toolkit, but not with a newer toolkit.
+
+In theory, conda is supposed to automatically install a toolkit and OpenMM build that are compatible with your driver.  In practice, this is not reliable.  It will sometimes select a toolkit version that is too new to work with your driver.  This is especially common when installing on clusters that do not have GPUs (and hence do not have a CUDA driver) on the login nodes.  When you install OpenMM, conda does not know what driver will be present on the compute nodes.
+
+The best solution in this case is to upgrade your driver to the newest available version.  Keeping your driver up to date is a good practice.  In some cases this may not be an option, for example if you do not have administrator access to the computer.  In that case, the solution is to downgrade to an earlier driver (and corresponding OpenMM build).
+
+When installing OpenMM, you can tell conda to install a particular version of the CUDA toolkit.  For example,
+
+```
+conda install -c conda-forge openmm cudatoolkit=12.0
+```
+
+This overrides the default method of selecting a toolkit version, and lets you select a version that is compatible with your driver.
