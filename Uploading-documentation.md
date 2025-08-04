@@ -1,4 +1,4 @@
-Docs are stored in the docs.openmm.org S3 bucket (hosted at the same address). They are linked from the openmm.org website (bucketed at the same name). Docs are automatically built and uploaded to `/development/`. In preparation for a release, copy the `/development/` folder to the release's folder, e.g. `/7.0.0/`, as well as the `/latest/` folder.
+Docs are stored in the `openmm-docs` S3 bucket, and hosted at <https://docs.openmm.org/>. Docs are automatically built and uploaded to `/development/`. In preparation for a release, copy the `/development/` folder to the release's folder, e.g. `/7.0.0/`, as well as the `/latest/` folder.
 
 ## AWS Client
 
@@ -26,8 +26,8 @@ else
     arg="--dryrun"
 fi
 
-aws s3 sync s3://docs.openmm.org/ ./ --delete --exclude ".git/*" \
-    --exclude "sync.sh" --region=us-west-1 $arg
+aws s3 sync s3://openmm-docs/ ./ --delete --exclude ".git/*" \
+    --exclude "sync.sh" --region=us-east-1 $arg
 
 if [ "$1" == "--force" ];
 then
@@ -46,11 +46,7 @@ Run this script and commit all the files to your git repository. You can periodi
 (replace 7.0.0 with the version number) 
 
 ```bash
-aws s3 cp --recursive s3://docs.openmm.org/development s3://docs.openmm.org/7.0.0 --region=us-west-1
+aws s3 cp --recursive s3://openmm-docs/development s3://openmm-docs/7.0.0 --region=us-east-1
 ```
 
 You can run the sync script now and your local copy should reflect the new directory.
-
-## Activating the new docs
-
-Change the links in https://github.com/pandegroup/openmm-org to point to the new docs
